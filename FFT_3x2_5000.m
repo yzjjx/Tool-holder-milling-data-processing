@@ -5,12 +5,12 @@ clear; clc; close all;
 Fs = 5120;
 
 % 加载文件数据
-test1 = load("pt02_5000.mat");
-test2 = load("pt04_5000.mat");
-test3 = load("pt06_5000.mat");
-test4 = load("dy02_5000.mat");
-test5 = load("dy04_5000.mat");
-test6 = load("dy06_5000.mat");
+test1 = load("Y轴参数/pt02_5000.mat");
+test2 = load("Y轴参数/pt04_5000.mat");
+test3 = load("Y轴参数/pt06_5000.mat");
+test4 = load("Y轴参数/dy02_5000.mat");
+test5 = load("Y轴参数/dy04_5000.mat");
+test6 = load("Y轴参数/dy06_5000.mat");
 
 data1 = test1.targetData;
 data2 = test2.targetData;
@@ -35,6 +35,9 @@ t = tiledlayout(3, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 y_limits = {[0, 5*10^-3], [0,  5*10^-3], ...    % 第 1 行 (ap = 0.2) 普通 vs 减振
             [0, 5*10^-3], [0,  5*10^-3], ...  % 第 2 行 (ap = 0.4) 普通 vs 减振
             [0, 5*10^-3], [0,  5*10^-3]};     % 第 3 行 (ap = 0.6) 普通 vs 减振
+
+f_base = 333;
+f_multiples = f_base : f_base : (Fs/2);
 
 for i = 1:6
     nexttile; % 激活下一个子图区域
@@ -68,6 +71,8 @@ for i = 1:6
         % 右侧一列（偶数索引，减振刀柄）：红色
         plot(f, P1, 'Color', '#F27970', 'LineWidth', 1.2);
     end
+
+    xline(f_multiples, '--', 'Color', [0.4 0.4 0.4], 'LineWidth', 0.8);
     
     title(titles{i}, 'Interpreter', 'latex', 'FontSize', 8, 'Units', 'normalized', 'Position', [0.6, 1.02, 0]);
     grid on;

@@ -3,7 +3,7 @@ t = 0:1/Fs:1-1/Fs;
 % % 定义数据读取范围
 % startRow = 120000;
 % endRow = startRow+10240;
-load("dy02_3000.mat");
+load("侧铣原始数据/dy_3500_06.mat");
 
 acc_data = targetData;
 
